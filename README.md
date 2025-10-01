@@ -60,15 +60,19 @@ The following diagram illustrates the workflow of the Gemini AI Page Analyzer ex
 
 ```mermaid
 graph TD
-    A[User opens Extension Popup] --> B{User inputs Prompt & Options};
-    B --> C{User clicks "Analyze Page"};
-    C --> D[Extension gets Active Tab Content];
-    D -- (Injects script to retrieve HTML/Text) --> E[Extension constructs Gemini API Prompt];
-    E -- (Combines user prompt + page content) --> F{Call Gemini API};
-    F -- (Requires API_KEY from popup.js) --> G[Gemini API processes & returns Analysis];
-    G --> H[Extension displays Formatted Result in Popup];
-    H --> I{User can Export Result};
-    I -- (TXT or CSV) --> J[Download File via chrome.downloads];
+    A[User opens Extension Popup] --> B[User inputs Prompt & Options]
+    B --> C[User clicks Analyze Page]
+    C --> D[Extension gets Active Tab Content]
+    D --> E[Injects script to retrieve HTML/Text]
+    E --> F[Extension constructs Gemini API Prompt]
+    F --> G[Combines user prompt + page content]
+    G --> H[Call Gemini API]
+    H --> I[Requires API_KEY from popup.js]
+    I --> J[Gemini API processes & returns Analysis]
+    J --> K[Extension displays Formatted Result in Popup]
+    K --> L{User can Export Result?}
+    L -->|Yes - TXT or CSV| M[Download File via chrome.downloads]
+    L -->|No| N[End]
 ```
 
 ## 📂 Project Structure
